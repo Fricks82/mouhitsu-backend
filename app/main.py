@@ -4,9 +4,15 @@ from fastapi import Depends, FastAPI
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from app.database import get_db
+from app.database import Base, engine, get_db
+from app.routers import works
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title='mouhitsu API')
+
+
+app.include_router(works.router)
 
 
 @app.get('/')
