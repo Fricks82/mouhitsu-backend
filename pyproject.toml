@@ -1,0 +1,15 @@
+[tool.ruff]
+line-length = 88
+target-version = 'py313'
+
+[tool.ruff.lint]
+select = [
+  'E',  # pycodestyle エラー（PEP 8違反）
+  'F',  # Pyflakes（未使用import・未定義変数など）
+  'I',  # isort（importの並び順）
+  'B',  # flake8-bugbear（バグになりやすい書き方の検出）
+  'UP', # pyupgrade（古いPython構文の検出）
+]
+
+[tool.ruff.format]
+quote-style = 'single'
