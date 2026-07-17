@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# 環境変数（秘密情報を含むためコミット禁止）
+.env
+
+# エディタ・OS
+.vscode/
+.DS_Store

@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    ports:
+      - '8000:8000'
+    volumes:
+      - ./app:/app/app
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/mouhitsu
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mouhitsu
+    ports:
+      - '5433:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d mouhitsu']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
