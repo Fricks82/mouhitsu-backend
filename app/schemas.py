@@ -17,7 +17,6 @@ class WorkRead(BaseModel):
 
 
 class HistoryCreate(BaseModel):
-    order_index: int
     alpha: float = Field(ge=0.0, le=1.0)
     color_r: int = Field(ge=0, le=255)
     color_g: int = Field(ge=0, le=255)

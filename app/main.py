@@ -5,14 +5,14 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.database import Base, engine, get_db
-from app.routers import works
+from app.routers import histories, works
 
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title='mouhitsu API')
 
-
 app.include_router(works.router)
+app.include_router(histories.router)
 
 
 @app.get('/')
