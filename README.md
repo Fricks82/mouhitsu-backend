@@ -4,12 +4,12 @@ FastAPI + PostgreSQL によるバックエンドAPI。
 
 ## 技術スタック
 
-| 区分 | 技術 |
-|---|---|
-| フレームワーク | FastAPI（Python 3.13） |
-| DB | PostgreSQL 17 |
-| ORM | SQLAlchemy 2.0 |
-| ローカル環境 | Docker Compose |
+| 区分                 | 技術                                 |
+| -------------------- | ------------------------------------ |
+| フレームワーク       | FastAPI（Python 3.13）               |
+| DB                   | PostgreSQL 17                        |
+| ORM                  | SQLAlchemy 2.0                       |
+| ローカル環境         | Docker Compose                       |
 | ホスティング（予定） | API: Render（Docker） / DB: Supabase |
 
 ## 必要なもの
@@ -22,12 +22,12 @@ FastAPI + PostgreSQL によるバックエンドAPI。
 docker compose up --build
 ```
 
-| URL | 内容 |
-|---|---|
-| http://localhost:8000 | API ルート |
-| http://localhost:8000/docs | Swagger UI（自動生成APIドキュメント） |
-| http://localhost:8000/health | ヘルスチェック |
-| http://localhost:8000/health/db | DB接続込みヘルスチェック |
+| URL                             | 内容                                  |
+| ------------------------------- | ------------------------------------- |
+| http://localhost:8000           | API ルート                            |
+| http://localhost:8000/docs      | Swagger UI（自動生成APIドキュメント） |
+| http://localhost:8000/health    | ヘルスチェック                        |
+| http://localhost:8000/health/db | DB接続込みヘルスチェック              |
 
 - `app/` はコンテナにマウントされており、コードを保存すると自動リロードされる
 - PostgreSQL へホストから接続する場合は `localhost:5433`（ホスト側の既存 PostgreSQL との競合を避けるため 5433 に変更している）
@@ -46,6 +46,10 @@ python3 -m venv .venv
 
 `requirements.txt` を変更したら Docker の再ビルドに加えて venv 側も再インストールする。
 
+```bash
+docker compose up --build #(またはdocker compose build api)
+```
+
 ## コード品質（Ruff）
 
 lint・整形・import 整理はすべて [Ruff](https://docs.astral.sh/ruff/) で行う（JS の ESLint + Prettier に相当）。設定は [pyproject.toml](pyproject.toml)。
@@ -63,11 +67,11 @@ lint・整形・import 整理はすべて [Ruff](https://docs.astral.sh/ruff/) �
 
 接続先は環境変数 `DATABASE_URL` で切り替える（[.env.example](.env.example) 参照）。
 
-| 環境 | 設定方法 |
-|---|---|
-| Docker（ローカル） | `docker-compose.yml` が注入するため設定不要 |
-| ホストの venv から直接実行 | `cp .env.example .env` |
-| Render（本番） | ダッシュボードの Environment に Supabase の Session pooler（ポート5432）接続文字列を設定 |
+| 環境                       | 設定方法                                                                                 |
+| -------------------------- | ---------------------------------------------------------------------------------------- |
+| Docker（ローカル）         | `docker-compose.yml` が注入するため設定不要                                              |
+| ホストの venv から直接実行 | `cp .env.example .env`                                                                   |
+| Render（本番）             | ダッシュボードの Environment に Supabase の Session pooler（ポート5432）接続文字列を設定 |
 
 ## ディレクトリ構成
 

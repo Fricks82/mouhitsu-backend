@@ -4,10 +4,6 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field
 
 
-class WorkCreate(BaseModel):
-    image_url: str
-
-
 class WorkRead(BaseModel):
     id: uuid.UUID
     image_url: str
