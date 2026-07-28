@@ -1,6 +1,7 @@
 from typing import Annotated
 
 from fastapi import Depends, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
@@ -10,6 +11,16 @@ from app.routers import histories, works
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title='mouhitsu API')
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        'https://mouhitsu.vercel.app',
+        'http://localhost:3000',
+    ],
+    allow_methods=['*'],
+    allow_headers=['*'],
+)
 
 app.include_router(works.router)
 app.include_router(histories.router)
